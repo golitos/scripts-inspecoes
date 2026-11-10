@@ -1,0 +1,17 @@
+﻿conjunto,modelo,recorte,n,MAE,RMSE,R2
+validacao,zero,todas_as_horas,2184,0.172,1.11,-0.0246
+validacao,zero,horas_com_chuva,180,2.0867,3.8664,-0.411
+validacao,persistencia,todas_as_horas,2184,0.18,1.1492,-0.0983
+validacao,persistencia,horas_com_chuva,180,1.9367,3.8755,-0.4176
+validacao,media_treino,todas_as_horas,2184,0.3572,1.0977,-0.002
+validacao,media_treino,horas_com_chuva,180,1.8777,3.752,-0.3287
+validacao,regressao_linear,todas_as_horas,2184,0.2597,0.9577,0.2373
+validacao,regressao_linear,horas_com_chuva,180,1.5345,3.2298,0.0155
+teste,zero,todas_as_horas,2215,0.2966,1.3611,-0.0499
+teste,zero,horas_com_chuva,305,2.1541,3.668,-0.5264
+teste,persistencia,todas_as_horas,2215,0.2795,1.2636,0.0952
+teste,persistencia,horas_com_chuva,305,1.8033,3.3108,-0.2436
+teste,media_treino,todas_as_horas,2215,0.4578,1.3306,-0.0033
+teste,media_treino,horas_com_chuva,305,1.9431,3.543,-0.4241
+teste,regressao_linear,todas_as_horas,2215,0.4064,1.0998,0.3146
+teste,regressao_linear,horas_com_chuva,305,1.4705,2.8242,0.0951

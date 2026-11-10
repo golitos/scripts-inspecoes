@@ -1,0 +1,33 @@
+RELATÓRIO FINAL
+============================================================
+Rótulo: base | alvo: mm | configuração: L1_N16_lr0.001_d0.2_b64
+Conjunto de dados: preprocessamento_saida\conjuntos.npz
+Sementes: 5
+
+Dados:
+  treino: 12900 amostras, 72 entradas, 91.9% de zeros no alvo
+  validacao: 2184 amostras, 72 entradas, 91.8% de zeros no alvo
+  teste: 2215 amostras, 72 entradas, 86.2% de zeros no alvo
+
+Média e desvio entre as sementes:
+         métrica  média  desvio    mín    máx
+         val_MAE 0.2281  0.0201 0.2043 0.2585
+        val_RMSE 0.9476  0.0047 0.9436 0.9556
+          val_R2 0.2533  0.0075 0.2406 0.2595
+       teste_MAE 0.3635  0.0245 0.3321 0.3967
+      teste_RMSE 1.0850  0.0037 1.0821 1.0913
+        teste_R2 0.3328  0.0046 0.3251 0.3365
+ teste_MAE_chuva 1.4605  0.0155 1.4421 1.4793
+teste_RMSE_chuva 2.7747  0.0173 2.7511 2.7993
+  teste_R2_chuva 0.1265  0.0109 0.1110 0.1413
+
+Baselines no teste:
+conjunto           modelo         recorte    n    MAE   RMSE      R2
+   teste             zero  todas_as_horas 2215 0.2966 1.3611 -0.0499
+   teste             zero horas_com_chuva  305 2.1541 3.6680 -0.5264
+   teste     persistencia  todas_as_horas 2215 0.2795 1.2636  0.0952
+   teste     persistencia horas_com_chuva  305 1.8033 3.3108 -0.2436
+   teste     media_treino  todas_as_horas 2215 0.4578 1.3306 -0.0033
+   teste     media_treino horas_com_chuva  305 1.9431 3.5430 -0.4241
+   teste regressao_linear  todas_as_horas 2215 0.4064 1.0998  0.3146
+   teste regressao_linear horas_com_chuva  305 1.4705 2.8242  0.0951

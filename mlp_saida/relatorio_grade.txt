@@ -1,0 +1,43 @@
+RELATÓRIO DA GRADE DE HIPERPARÂMETROS
+============================================================
+Treinos: 240 | alvo: mm | seleção: menor RMSE de validação em mm (média das sementes)
+Melhor configuração: L1_N16_lr0.001_d0.2_b64
+
+Dados:
+  treino: 12900 amostras, 72 entradas, 91.9% de zeros no alvo
+  validacao: 2184 amostras, 72 entradas, 91.8% de zeros no alvo
+  teste: 2215 amostras, 72 entradas, 86.2% de zeros no alvo
+
+10 melhores configurações (validação):
+                           val_RMSE  val_RMSE_dp  val_MAE  val_R2  epocas  sementes
+id_config                                                                          
+L1_N16_lr0.001_d0.2_b64      0.9476       0.0047   0.2281  0.2533    41.0         5
+L1_N16_lr0.001_d0.2_b256     0.9485       0.0041   0.2290  0.2518    63.6         5
+L1_N32_lr0.001_d0.2_b256     0.9510       0.0027   0.2260  0.2480    47.8         5
+L2_N16_lr0.0001_d0.2_b64     0.9516       0.0045   0.2223  0.2470    93.4         5
+L1_N32_lr0.001_d0.2_b64      0.9518       0.0030   0.2353  0.2466    38.2         5
+L1_N16_lr0.0001_d0.2_b64     0.9520       0.0039   0.2364  0.2463    73.6         5
+L1_N16_lr0.0001_d0.2_b256    0.9529       0.0037   0.2367  0.2450   131.0         5
+L1_N32_lr0.0001_d0.2_b64     0.9535       0.0021   0.2413  0.2439    74.0         5
+L2_N16_lr0.001_d0.2_b256     0.9536       0.0052   0.2211  0.2438    36.8         5
+L1_N16_lr0.0001_d0_b64       0.9536       0.0058   0.2431  0.2438    57.4         5
+
+Melhor configuração no teste (só para reportar; não participou da escolha):
+         métrica  média  desvio    mín    máx
+       teste_MAE 0.3635  0.0245 0.3321 0.3967
+      teste_RMSE 1.0850  0.0037 1.0821 1.0913
+        teste_R2 0.3328  0.0046 0.3251 0.3365
+ teste_MAE_chuva 1.4605  0.0155 1.4421 1.4793
+teste_RMSE_chuva 2.7747  0.0173 2.7511 2.7993
+  teste_R2_chuva 0.1265  0.0109 0.1110 0.1413
+
+Baselines no teste:
+conjunto           modelo         recorte    n    MAE   RMSE      R2
+   teste             zero  todas_as_horas 2215 0.2966 1.3611 -0.0499
+   teste             zero horas_com_chuva  305 2.1541 3.6680 -0.5264
+   teste     persistencia  todas_as_horas 2215 0.2795 1.2636  0.0952
+   teste     persistencia horas_com_chuva  305 1.8033 3.3108 -0.2436
+   teste     media_treino  todas_as_horas 2215 0.4578 1.3306 -0.0033
+   teste     media_treino horas_com_chuva  305 1.9431 3.5430 -0.4241
+   teste regressao_linear  todas_as_horas 2215 0.4064 1.0998  0.3146
+   teste regressao_linear horas_com_chuva  305 1.4705 2.8242  0.0951

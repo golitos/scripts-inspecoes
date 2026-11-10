@@ -1,0 +1,5 @@
+numpy==2.4.4
+pandas==3.0.6
+scikit-learn==1.9.1
+# Confira a versão instalada com: python -c "import torch; print(torch.__version__)"
+torch

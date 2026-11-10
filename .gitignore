@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Dados exportados da Plataforma +Vales (Demetra/Elysios): ficam no Drive do projeto, não no repositório
+planilhas-brutas/
+inspecao*/
+
+# Arquivos intermediários e binários (são regenerados pelos scripts)
+preprocessamento_saida/*.npz
+preprocessamento_saida/serie_limpa.csv
+preprocessamento_sem_radiacao/
+mlp_saida/*.npz
