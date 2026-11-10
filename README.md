@@ -44,7 +44,7 @@ projeto no Drive (pasta "10 - Apêndices"), junto com os relatórios de inspeç�
 
 ## Reprodutibilidade
 
-- Python 3.14.3, NumPy 2.4.4, pandas 3.0.6, scikit-learn 1.9.1 (versões do PyTorch em `requirements.txt`).
+- Python 3.14.3, NumPy 2.4.4, pandas 3.0.6, scikit-learn 1.9.1, PyTorch 2.15.0 (CPU).
 - Todos os resultados do TC foram gerados na mesma máquina (CPU, AMD Ryzen 9 5900X). Rodar em
   outra máquina deve dar números muito próximos, mas não idênticos: o PyTorch não garante resultados
   bit a bit entre CPUs, sistemas ou versões diferentes. Por isso, não misture rodadas de máquinas

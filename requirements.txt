@@ -1,5 +1,5 @@
 numpy==2.4.4
 pandas==3.0.6
 scikit-learn==1.9.1
-# Confira a versão instalada com: python -c "import torch; print(torch.__version__)"
-torch
+# PyTorch 2.15.0 (versão para CPU, usada nos experimentos)
+torch==2.15.0
