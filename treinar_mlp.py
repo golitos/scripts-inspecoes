@@ -145,7 +145,7 @@ def texto_baselines(base, conjunto="teste"):
 # Treino (PyTorch)
 # ---------------------------------------------------------------------------
 
-def treinar_uma(config, semente, dados, alvo, dispositivo):
+def treinar_uma(config, semente, dados, alvo, dispositivo, historico=None):
     """Treina uma rede e devolve (previsão_val_em_escala_do_alvo, previsão_teste, info)."""
     import torch
     from torch import nn
@@ -189,6 +189,9 @@ def treinar_uma(config, semente, dados, alvo, dispositivo):
         modelo.eval()
         with torch.no_grad():
             lv = perda(modelo(Xva), yva).item()
+            if historico is not None:
+                # avaliação em modo eval: não usa o gerador aleatório, então o treino não muda
+                historico.append((epoca, perda(modelo(Xtr), ytr).item(), lv))
         if lv < melhor - 1e-9:
             melhor, melhor_epoca, sem_melhora = lv, epoca, 0
             estado = {k: v.detach().clone() for k, v in modelo.state_dict().items()}
@@ -205,9 +208,9 @@ def treinar_uma(config, semente, dados, alvo, dispositivo):
     return pv, pt, {"epocas": epoca, "melhor_epoca": melhor_epoca, "perda_val": melhor}
 
 
-def executar_uma(config, semente, dados, alvo, dispositivo):
+def executar_uma(config, semente, dados, alvo, dispositivo, historico=None):
     t0 = time.time()
-    pv, pt, info = treinar_uma(config, semente, dados, alvo, dispositivo)
+    pv, pt, info = treinar_uma(config, semente, dados, alvo, dispositivo, historico)
     tempo = time.time() - t0
     pv_mm, pt_mm = inverter(pv, alvo), inverter(pt, alvo)
     linha = {"alvo": alvo, "id_config": id_config(config), **config, "semente": semente,
@@ -369,9 +372,36 @@ def modo_final(a, dados):
     escrever_relatorio(a.saida, rotulo, cab, corpo)
 
 
+def modo_curvas(a, dados):
+    """Retreina a configuração final registrando o MSE de treino e de validação por época.
+    Não altera os CSVs nem as previsões já gravadas; confere se as métricas batem com resultados_<rotulo>.csv."""
+    rotulo = a.rotulo or "base"
+    cid = a.config or melhor_config(a.saida)[0]
+    config = config_por_id(cid)
+    ref = pd.read_csv(caminho_resultados(a.saida, rotulo), encoding="utf-8-sig")
+    linhas, difs = [], []
+    print(f"\nCurvas de aprendizado: {cid} | alvo {a.alvo} | comparando com resultados_{rotulo}.csv")
+    for s in range(a.sementes):
+        hist = []
+        linha, _ = executar_uma(config, s, dados, a.alvo, a.dispositivo, hist)
+        r = ref[ref.semente == s].iloc[0]
+        dif = max(abs(linha[c] - r[c]) for c in ("val_RMSE", "teste_RMSE", "teste_MAE"))
+        difs.append(dif)
+        linhas += [{"semente": s, "epoca": e, "mse_treino": tr, "mse_validacao": va,
+                    "melhor_epoca": linha["melhor_epoca"]} for e, tr, va in hist]
+        print(f"  semente {s}: {linha['epocas']} épocas (melhor {linha['melhor_epoca']}; antes {int(r.melhor_epoca)}) | "
+              f"teste RMSE {linha['teste_RMSE']:.4f} (antes {r.teste_RMSE:.4f}) | maior diferença {dif:.2e}")
+    destino = os.path.join(a.saida, f"curvas_{rotulo}.csv")
+    pd.DataFrame(linhas).to_csv(destino, index=False, encoding="utf-8-sig")
+    ok = max(difs) < 1e-6
+    print(f"\nGravado: {destino}")
+    print("CONFERÊNCIA: as métricas batem com as do TC." if ok else
+          "ATENÇÃO: as métricas diferem das do TC; as curvas não são exatamente dos mesmos modelos.")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("modo", choices=["teste-rapido", "grade", "final"])
+    ap.add_argument("modo", choices=["teste-rapido", "grade", "final", "curvas"])
     ap.add_argument("--conjuntos", default=os.path.join("preprocessamento_saida", "conjuntos.npz"),
                     help="conjuntos.npz do pré-processamento")
     ap.add_argument("--saida", default="mlp_saida", help="pasta de saída")
@@ -387,7 +417,7 @@ def main():
     os.makedirs(a.saida, exist_ok=True)
     dados = carregar_dados(a.conjuntos)
     print("Dados carregados:\n" + resumo_dados(dados))
-    {"teste-rapido": modo_teste_rapido, "grade": modo_grade, "final": modo_final}[a.modo](a, dados)
+    {"teste-rapido": modo_teste_rapido, "grade": modo_grade, "final": modo_final, "curvas": modo_curvas}[a.modo](a, dados)
 
 
 if __name__ == "__main__":

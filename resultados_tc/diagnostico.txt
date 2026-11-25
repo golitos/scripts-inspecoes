@@ -1,0 +1,12 @@
+Janela da figura da serie: 2026-07-21 09:00:00 a 2026-07-29 01:00:00 (chuva total 167.0 mm)
+Teste: n=2215, horas com chuva=305, max observado=26.20 mm/h, max previsto base=10.92, max previsto log1p=18.75
+Media observada=0.2966; media prevista base=0.3774; log1p=0.2316
+
+Faixa obs (mm/h) |   n | media obs | media prev base | media prev log1p
+               0 | 1910 |     0.000 |           0.188 |            0.079
+     (0.0001, 1] | 162 |     0.456 |           0.890 |            0.653
+          (1, 5] | 107 |     2.641 |           2.114 |            1.600
+         (5, 10] |  30 |     6.687 |           2.872 |            2.256
+     (10, 1e+09] |   6 |    16.667 |           3.292 |            2.784
+
+Top-10 grade: RMSE val 0.9476 a 0.9536; RMSE teste 1.0850 a 1.0973
