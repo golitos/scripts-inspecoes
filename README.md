@@ -49,3 +49,24 @@ projeto no Drive (pasta "10 - Apêndices"), junto com os relatórios de inspeç�
   outra máquina deve dar números muito próximos, mas não idênticos: o PyTorch não garante resultados
   bit a bit entre CPUs, sistemas ou versões diferentes. Por isso, não misture rodadas de máquinas
   diferentes no mesmo `resultados_*.csv`.
+
+## Painel de demonstração
+
+O painel em `painel/` apresenta os resultados do TC para quem não é da área de computação:
+replay da chuva prevista e observada no período de teste, frases sobre onde o modelo acerta e
+erra, a tabela de comparação e as curvas de aprendizado. Ele só lê os arquivos já salvos em
+`mlp_saida/`, `preprocessamento_saida/` e `resultados_tc/`: não treina nem executa modelos. Ao
+abrir, confere se os valores principais do texto (RMSE e número de horas com chuva) batem com os
+arquivos e avisa se não baterem.
+
+Para rodar, a partir da raiz do projeto:
+
+```
+pip install -r requirements.txt
+streamlit run painel/app.py
+```
+
+> **Previsão experimental de um trabalho acadêmico. Não usar como alerta.** É uma demonstração
+> local, sem dados ao vivo.
+
+![Captura de tela do painel](painel/captura.png)

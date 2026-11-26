@@ -3,3 +3,5 @@ pandas==3.0.6
 scikit-learn==1.9.1
 # PyTorch 2.15.0 (versão para CPU, usada nos experimentos)
 torch==2.15.0
+streamlit==1.67.0
+plotly==7.2.0
