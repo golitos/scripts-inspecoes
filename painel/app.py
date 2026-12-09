@@ -63,7 +63,8 @@ if tela == "Início":
     st.markdown(
         "Este trabalho de conclusão de curso testa se um programa de computador consegue "
         "**prever quanta chuva vai cair na próxima hora** usando as medições da hora atual e "
-        "das horas anteriores (temperatura, umidade, pressão, vento, radiação solar e chuva).\n\n"
+        "das horas anteriores (chuva, temperatura, pressão e sua variação em 3 horas, velocidade "
+        "e direção do vento e radiação solar), além da hora do dia e do mês.\n\n"
         "O programa é uma **rede neural** (do tipo MLP), que aprende padrões a partir de exemplos "
         "do passado. Ela foi treinada com dados antigos e depois avaliada em um período que "
         "**nunca viu** durante o treino, para medir se acerta em situações novas.\n\n"
